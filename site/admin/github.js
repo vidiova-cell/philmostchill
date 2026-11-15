@@ -151,6 +151,11 @@
 
       // Neuere Dateiversionen nach dem Speichern (für erneutes Speichern ohne Neuladen)
       async fileSha(path) { return (await readFile(path)).sha; },
+
+      // Textdatei lesen; null, wenn es sie (noch) nicht gibt
+      async readText(path) {
+        try { return await readFile(path); } catch (e) { if (e.status === 404) return null; throw e; }
+      },
     };
   }
 

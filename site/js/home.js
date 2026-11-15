@@ -14,7 +14,7 @@
     wordmark.style.width = width + 'px';
     // Schriftgröße so wählen, dass der gesperrte Schriftzug genau die Breite füllt
     wordmark.style.fontSize = '100px';
-    const natural = wordmark.firstElementChild.getBoundingClientRect().width + 62; // + ausgeglichene Sperrung
+    const natural = wordmark.querySelector('.wm-name').getBoundingClientRect().width + 62; // + ausgeglichene Sperrung
     wordmark.style.fontSize = Math.max(9, (100 * width) / (natural - 62)).toFixed(2) + 'px';
     wordmark.style.setProperty('--reveal', (b.revealAt / 1000).toFixed(2) + 's');
   }
@@ -33,6 +33,7 @@
   });
   document.fonts && document.fonts.ready.then(() => lastBounds && placeWordmark(lastBounds));
   window.PMCSky.bindWarpLinks(sky);
+  window.PMCHomeSky = sky; // für den Mond (Warp in die dunkle Seite)
 
   // Kategorie-Sterne als echte Links (Tastatur & Screenreader-freundlich)
   const links = data.categories.map((cat, i) => {

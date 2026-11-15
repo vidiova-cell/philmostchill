@@ -19,6 +19,7 @@ site/              ← DAS ist die Webseite (dieser Ordner wird veröffentlicht)
   galerie.html     Galerie einer Kategorie (?k=natur …)
   css/style.css    Design
   admin/           📱 Admin-Oberfläche (Fotos, Texte, Über Phil) – siehe ADMIN.md
+  dunkel.html      🌑 private Galerie hinter der dunklen Seite des Mondes (verschlüsselt, js/dunkel*.js, js/moon.js)
   js/data.js       ✏️  Kategorien, Texte, Farben, Positionen der Sterne (JSON-Format)
   js/photos.js     ⚙️  Fotoliste – gepflegt über den Admin und `npm run fotos`
   js/pmc-logo.js   Logo (P + Stern) als Geometrie (für Sternbild und Logo-Export)

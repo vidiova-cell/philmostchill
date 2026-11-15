@@ -79,9 +79,13 @@
   function snapshot() { return { data: JSON.stringify(S.data), photos: JSON.stringify(S.photos) }; }
   function dataChanged() { return JSON.stringify(S.data) !== S.orig.data; }
   function photosChanged() { return JSON.stringify(S.photos) !== S.orig.photos; }
+  // Dunkle Seite (private, verschlüsselte Galerie) – siehe ../js/dunkel-crypto.js
+  const DARK = { file: null, sha: null, ck: null, manifest: null, dirty: false, previews: new Map() };
+  const DARK_KEY = 'pmc-admin-dunkel-key';
+
   function isDirty() {
     if (!S.data) return false; // Anmeldung / Laden: nichts zu verlieren
-    return dataChanged() || photosChanged() || S.uploads.size > 0 || S.deletes.size > 0;
+    return dataChanged() || photosChanged() || S.uploads.size > 0 || S.deletes.size > 0 || DARK.dirty;
   }
   function logChange(key, text, delta = 0) {
     const e = S.log.get(key) || { text, n: 0 };
@@ -375,20 +379,28 @@
       for (const [rel, blob] of S.uploads) files.push({ path: 'site/' + rel, blob });
       if (dataChanged()) files.push({ path: CFG.paths.data, text: PMCStore.stringifyWrapped(S.meta.dataHead, S.data) });
       if (photosChanged()) files.push({ path: CFG.paths.photos, text: PMCStore.stringifyWrapped(S.meta.photosHead, S.photos) });
+      if (DARK.dirty && DARK.file && DARK.ck) {
+        DARK.manifest.photos.forEach((ph) => { delete ph.neu; });
+        DARK.file = await PMCDark.writeManifest(DARK.file, DARK.ck, DARK.manifest);
+        files.push({ path: 'site/dunkel/index.json', text: JSON.stringify(DARK.file, null, 2) + '\n' });
+      }
       const deletes = [...S.deletes].map((rel) => 'site/' + rel);
       const summary = [...S.log.values()].map((e) => e.text).join('; ') || 'Inhalte aktualisiert';
       const { sha } = await store.publish({
         files, deletes,
         message: `Admin: ${summary}\n\nÜber die Admin-Oberfläche veröffentlicht.`,
-        expect: { [CFG.paths.data]: S.meta.dataSha, [CFG.paths.photos]: S.meta.photosSha },
+        expect: Object.assign({ [CFG.paths.data]: S.meta.dataSha, [CFG.paths.photos]: S.meta.photosSha }, DARK.sha ? { 'site/dunkel/index.json': DARK.sha } : {}),
         onProgress: (t) => { S.progress = t; renderBar(); },
       });
       // Neuer Ausgangszustand
       S.orig = snapshot();
       S.uploads.clear(); S.deletes.clear(); S.log.clear();
+      const darkWritten = DARK.dirty;
+      DARK.dirty = false;
       try {
         S.meta.dataSha = await store.fileSha(CFG.paths.data);
         S.meta.photosSha = await store.fileSha(CFG.paths.photos);
+        if (darkWritten) DARK.sha = await store.fileSha('site/dunkel/index.json');
       } catch (e) { /* beim nächsten Laden */ }
       S.deploy = { sha, state: 'running', since: Date.now() };
       toast('Gespeichert! In etwa einer Minute ist alles live.');
@@ -508,6 +520,14 @@
           <span class="row-dot"></span>
           <span class="row-main"><span class="row-title">Wasserzeichen & Co.</span>
             <span class="row-sub">${esc(protSummary())}${missingWm().length ? ' · ⚠︎ ' + missingWm().length + ' offen' : ''}</span></span>${ICON.chev}
+        </a>
+      </div>
+      <h2 class="section">Der Mond</h2>
+      <div class="list">
+        <a class="row" href="#/dunkel" style="--c:#c9b8ff">
+          <span class="row-dot"></span>
+          <span class="row-main"><span class="row-title">Dunkle Seite</span>
+            <span class="row-sub">${esc(darkSummary())}</span></span>${ICON.chev}
         </a>
       </div>
       <h2 class="section">Rechtliches</h2>
@@ -789,6 +809,197 @@
     drawPreview();
   }
 
+  // ---------- Dunkle Seite des Mondes ----------
+  function darkSummary() {
+    if (!DARK.file) return 'Noch nicht eingerichtet';
+    const on = S.data.dark && S.data.dark.enabled;
+    if (!DARK.ck) return `${on ? 'Aktiv' : 'Ausgeschaltet'} · gesperrt`;
+    return `${on ? 'Aktiv' : 'Ausgeschaltet'} · ${plural(DARK.manifest.photos.length, 'Foto', 'Fotos')}`;
+  }
+  async function darkUrl(path, type) {
+    if (DARK.previews.has(path)) return DARK.previews.get(path);
+    let buf;
+    try { buf = await fetch(SITE + path, { cache: 'no-store' }).then((r) => { if (!r.ok) throw 0; return r.arrayBuffer(); }); }
+    catch (e) { buf = await fetch(RAW + path, { cache: 'no-store' }).then((r) => r.arrayBuffer()); }
+    const url = URL.createObjectURL(await PMCDark.decryptToBlob(DARK.ck, buf, type));
+    DARK.previews.set(path, url);
+    return url;
+  }
+  function fillDarkImages(root) {
+    root.querySelectorAll('img[data-dark]').forEach((img) => {
+      darkUrl(img.dataset.dark, img.dataset.type).then((u) => { img.src = u; }).catch(() => { img.alt = 'nicht lesbar'; });
+    });
+  }
+  function markDark(text) { DARK.dirty = true; logChange('dark', text || 'Dunkle Seite geändert'); }
+
+  async function addDarkPhotos(fileList, $progress) {
+    const files = [...fileList].filter((f) => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name));
+    if (!files.length) return;
+    const added = [], failed = [];
+    $progress.hidden = false;
+    for (let i = 0; i < files.length; i++) {
+      $progress.querySelector('span').textContent = `Verschlüssele Foto ${i + 1} von ${files.length} …`;
+      $progress.querySelector('i').style.width = `${(i / files.length) * 100}%`;
+      try {
+        const r = await prepareImage(files[i]);
+        const id = PMCDark.randomId(); // zufälliger Name verrät nichts über das Foto
+        const f = `dunkel/${id}-${SIZES.full}.bin`, t = `dunkel/${id}-${SIZES.thumb}.bin`;
+        const [ef, et] = await Promise.all([PMCDark.encryptBlob(DARK.ck, r.full), PMCDark.encryptBlob(DARK.ck, r.thumb)]);
+        S.uploads.set(f, ef); S.uploads.set(t, et);
+        DARK.previews.set(f, URL.createObjectURL(r.full)); DARK.previews.set(t, URL.createObjectURL(r.thumb));
+        added.push({ f, t, type: r.full.type, tt: r.thumb.type, w: r.w, h: r.h, title: titleFromFile(files[i].name), neu: true });
+      } catch (e) { failed.push(`${files[i].name}: ${e.message}`); }
+    }
+    $progress.hidden = true;
+    if (added.length) {
+      DARK.manifest.photos = [...added, ...DARK.manifest.photos];
+      markDark('Fotos auf der dunklen Seite geändert');
+      toast(`${plural(added.length, 'Foto', 'Fotos')} verschlüsselt – noch „Veröffentlichen“ tippen.`);
+    }
+    if (failed.length) toast(failed.join(' · '), true);
+    render();
+  }
+
+  function darkPhotoSheet(i) {
+    const list = DARK.manifest.photos;
+    const p = list[i];
+    if (!p) return;
+    openSheet(`
+      <h3>Foto ${i + 1} von ${list.length}</h3>
+      <div class="sheet-photo"><img data-dark="${esc(p.f)}" data-type="${esc(p.type || '')}" alt=""></div>
+      <label class="field"><span>Titel (optional)</span><input class="input" data-title value="${esc(p.title || '')}" maxlength="60" autocomplete="off" enterkeyhint="done"></label>
+      <div class="btn-row">
+        <button class="btn" data-move="-1" ${i === 0 ? 'disabled' : ''}>${ICON.left}Nach vorn</button>
+        <button class="btn" data-move="1" ${i === list.length - 1 ? 'disabled' : ''}>Nach hinten${ICON.right}</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn" data-first ${i === 0 ? 'disabled' : ''}>${ICON.first}Zum Anfang</button>
+        <button class="btn btn-danger" data-del>${ICON.trash}Löschen</button>
+      </div>
+      <div class="spacer"></div>
+      <button class="btn btn-block btn-primary" data-done>Fertig</button>`, (el) => {
+      fillDarkImages(el);
+      const t = el.querySelector('[data-title]');
+      t.oninput = () => { p.title = t.value.trim(); markDark(); };
+      t.onkeydown = (e) => { if (e.key === 'Enter') t.blur(); };
+      const move = (to) => { const [x] = list.splice(i, 1); list.splice(to, 0, x); markDark(); render(); darkPhotoSheet(to); };
+      el.querySelectorAll('[data-move]').forEach((b) => { b.onclick = () => move(i + Number(b.dataset.move)); });
+      el.querySelector('[data-first]').onclick = () => move(0);
+      el.querySelector('[data-del]').onclick = async () => {
+        closeSheet();
+        if (!(await confirmSheet({ title: 'Foto löschen?', text: 'Das Foto wird von der dunklen Seite entfernt.', ok: 'Löschen', danger: true }))) { darkPhotoSheet(i); return; }
+        list.splice(i, 1);
+        dropFiles([p.f, p.t]);
+        markDark('Fotos auf der dunklen Seite geändert');
+        render();
+      };
+      el.querySelector('[data-done]').onclick = () => { closeSheet(); render(); };
+    });
+  }
+
+  function viewDark() {
+    const pwField = (label) => `<label class="field"><span>${label} (mind. ${PMCDark.MIN_LENGTH} Zeichen)</span>
+        <input class="input" type="text" name="pw" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" minlength="${PMCDark.MIN_LENGTH}" required></label>
+      <button class="btn btn-block" type="button" data-suggest>Passwort vorschlagen</button>`;
+    let body;
+    if (!DARK.file) {
+      body = `<p class="hint-text" style="font-size:14px">Auf der Rückseite des Mondes liegt eine private Galerie. Wer das Passwort kennt,
+          dreht den Mond um, tippt die dunkle Seite an und sieht deine privaten Fotos. Alles wird mit dem Passwort
+          <b>verschlüsselt</b> – ohne Passwort sind die Dateien wertlos, auch im öffentlichen GitHub-Projekt.</p>
+        <form data-create>
+          <h2 class="section">Passwort für die dunkle Seite</h2>
+          ${pwField('Passwort')}
+          <div class="spacer"></div>
+          <button class="btn btn-primary btn-block" type="submit">Dunkle Seite einrichten</button>
+        </form>`;
+    } else if (!DARK.ck) {
+      body = `<p class="hint-text" style="font-size:14px">Die dunkle Seite ist verschlüsselt. Zum Bearbeiten einmal mit ihrem Passwort entsperren.</p>
+        <form data-unlock>
+          <label class="field"><span>Passwort der dunklen Seite</span>
+            <input class="input" type="password" name="pw" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+          <button class="btn btn-primary btn-block" type="submit">Entsperren</button>
+        </form>`;
+    } else {
+      const list = DARK.manifest.photos;
+      const grid = list.map((p, i) => `<button class="ph" data-i="${i}" aria-label="Foto ${i + 1} bearbeiten">
+          <img data-dark="${esc(p.t)}" data-type="${esc(p.tt || p.type || '')}" alt="">
+          ${p.neu ? '<span class="ph-badge new">Neu</span>' : ''}<span class="ph-no">${i + 1}</span></button>`).join('');
+      const on = !!(S.data.dark && S.data.dark.enabled);
+      body = `<div class="card switch-card">
+          <label class="switch-row">
+            <span><strong>Über den Mond erreichbar</strong><small>Aus: Der Mond dreht sich weiter, die dunkle Seite lässt sich aber nicht öffnen.</small></span>
+            <input type="checkbox" class="switch" data-enabled ${on ? 'checked' : ''}>
+          </label>
+        </div>
+        <div class="spacer"></div>
+        <label class="upload">
+          ${ICON.photo}<strong>Private Fotos hinzufügen</strong>
+          <small>Werden auf dem iPhone verkleinert und verschlüsselt</small>
+          <input type="file" accept="image/*" multiple data-upload>
+        </label>
+        <div class="card progress" hidden><span></span><div class="progress-bar"><i></i></div></div>
+        <h2 class="section">Fotos (${list.length})</h2>
+        ${list.length ? `<div class="grid">${grid}</div>` : '<div class="card empty">Noch keine Fotos auf der dunklen Seite.</div>'}
+        <h2 class="section">Begrüßung</h2>
+        <label class="field"><span>Text unter der Überschrift (optional)</span>
+          <input class="input" data-text value="${esc(DARK.manifest.text || '')}" maxlength="140" placeholder="Nur für Eingeweihte." autocomplete="off"></label>
+        <h2 class="section">Passwort ändern</h2>
+        <form data-rewrap>
+          ${pwField('Neues Passwort')}
+          <div class="spacer"></div>
+          <button class="btn btn-block" type="submit">Passwort ändern</button>
+          <p class="hint-text">Die Fotos bleiben erhalten. Das alte Passwort gilt nach dem Veröffentlichen nicht mehr.</p>
+        </form>`;
+    }
+    $app.innerHTML = `<div class="screen">${topbar('<h1>Dunkle Seite</h1>', { back: '#/' })}${body}</div>`;
+
+    $app.querySelectorAll('[data-suggest]').forEach((b) => {
+      b.onclick = () => { b.closest('form').pw.value = PMCZugang.suggestPassword(); };
+    });
+    const create = $app.querySelector('[data-create]');
+    if (create) create.onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        const r = await PMCDark.create(create.pw.value.trim());
+        DARK.file = r.file; DARK.ck = r.ck; DARK.manifest = { photos: [] };
+        S.data.dark = { enabled: true };
+        try { sessionStorage.setItem(DARK_KEY, await PMCDark.exportKey(r.ck)); } catch (x) { /* egal */ }
+        markDark('Dunkle Seite eingerichtet');
+        toast('Eingerichtet – merk dir das Passwort und tippe „Veröffentlichen“.');
+        render();
+      } catch (x) { toast(x.message, true); }
+    };
+    const unlock = $app.querySelector('[data-unlock]');
+    if (unlock) unlock.onsubmit = async (e) => {
+      e.preventDefault();
+      const btn = unlock.querySelector('button'); btn.disabled = true; btn.textContent = 'Prüfe …';
+      try {
+        DARK.ck = await PMCDark.unlock(DARK.file, unlock.pw.value);
+        DARK.manifest = await PMCDark.readManifest(DARK.file, DARK.ck);
+        try { sessionStorage.setItem(DARK_KEY, await PMCDark.exportKey(DARK.ck)); } catch (x) { /* egal */ }
+        render();
+      } catch (x) { toast(x.message, true); btn.disabled = false; btn.textContent = 'Entsperren'; }
+    };
+    const rewrap = $app.querySelector('[data-rewrap]');
+    if (rewrap) rewrap.onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        DARK.file = await PMCDark.rewrap(DARK.file, DARK.ck, rewrap.pw.value.trim());
+        markDark('Passwort der dunklen Seite geändert');
+        toast('Neues Passwort gesetzt – noch „Veröffentlichen“ tippen.');
+        render();
+      } catch (x) { toast(x.message, true); }
+    };
+    const en = $app.querySelector('[data-enabled]');
+    if (en) en.onchange = () => { S.data.dark = Object.assign({}, S.data.dark, { enabled: en.checked }); logChange('dark-on', `Dunkle Seite ${en.checked ? 'eingeschaltet' : 'ausgeschaltet'}`); };
+    const up = $app.querySelector('[data-upload]');
+    if (up) up.onchange = (e) => { addDarkPhotos(e.target.files, $app.querySelector('.progress')); e.target.value = ''; };
+    const tx = $app.querySelector('[data-text]');
+    if (tx) tx.oninput = () => { DARK.manifest.text = tx.value.trim(); markDark(); };
+    $app.querySelectorAll('.ph').forEach((b) => { b.onclick = () => darkPhotoSheet(Number(b.dataset.i)); });
+    fillDarkImages($app);
+  }
+
   // ---------- Impressum & Datenschutz ----------
   const isPlaceholder = (v) => !v || /^\s*\[.*\]\s*$/.test(v);
   function legalIncomplete() {
@@ -965,6 +1176,7 @@
     else if (route === '/ueber') viewAbout();
     else if (route === '/rechtliches') viewLegal();
     else if (route === '/bildschutz') viewProtection();
+    else if (route === '/dunkel') viewDark();
     else viewHome();
     renderBar();
     window.scrollTo(0, keepScroll);
@@ -981,11 +1193,29 @@
       S.data.protection = Object.assign({}, PROT_DEFAULT, S.data.protection || {});
       S.data.legal = S.data.legal || { name: '[Vorname Nachname]', street: '[Straße Hausnummer]', city: '[PLZ Ort]', email: '[E-Mail-Adresse]', phone: '' };
       S.orig = snapshot();
+      await loadDark();
       render();
     } catch (e) {
       if (e.status === 401 || e.status === 403) { logout('Bitte neu anmelden.'); return; }
       $app.innerHTML = `<div class="screen login"><p>Laden hat nicht geklappt: ${esc(e.message)}</p><button class="btn btn-primary" onclick="location.reload()">Nochmal versuchen</button></div>`;
     }
+  }
+
+  async function loadDark() {
+    DARK.file = null; DARK.sha = null; DARK.ck = null; DARK.manifest = null; DARK.dirty = false;
+    try {
+      const f = await store.readText('site/dunkel/index.json');
+      if (!f) return;
+      DARK.file = JSON.parse(f.text); DARK.sha = f.sha;
+      // in dieser Sitzung schon entsperrt?
+      let saved = null;
+      try { saved = sessionStorage.getItem(DARK_KEY); } catch (e) { /* egal */ }
+      if (saved) {
+        const ck = await PMCDark.importKey(saved);
+        DARK.manifest = await PMCDark.readManifest(DARK.file, ck);
+        DARK.ck = ck;
+      }
+    } catch (e) { /* bleibt gesperrt */ }
   }
 
   function createDemoStore() {
@@ -1001,6 +1231,7 @@
       async publish({ files, deletes, message, onProgress }) {
         onProgress('Demo: würde jetzt hochladen …');
         await sleep(800);
+        window.__lastPublishFiles = files; // für Tests
         window.__lastPublish = {
           message, deletes,
           files: files.map((f) => ({ path: f.path, bytes: f.blob ? f.blob.size : f.text.length, type: f.blob ? f.blob.type : 'text', text: f.text })),
@@ -1009,6 +1240,10 @@
       },
       async deployStatus() { return { state: 'live' }; },
       async fileSha() { return 'demo'; },
+      async readText(path) {
+        const r = await fetch('../' + path.replace(/^site\//, ''), { cache: 'no-store' });
+        return r.ok ? { text: await r.text(), sha: 'demo' } : null;
+      },
     };
   }
 

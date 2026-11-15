@@ -35,6 +35,14 @@ Mit dem Admin pflegt Phil seine Webseite direkt vom iPhone aus, nur mit einem Ke
     Ausschalten geht jederzeit, dann sind wieder die Fotos ohne Wasserzeichen zu sehen.
   - **Speichern & Kopieren sperren**: kein Rechtsklick-Speichern, kein Ziehen, kein „Foto sichern“
     per langem Drücken. Screenshots lassen sich trotzdem nie verhindern.
+- **Dunkle Seite** (Startseite des Admins → *Der Mond*): eine private, **verschlüsselte** Galerie.
+  Besucher drehen den Mond auf der Startseite um, tippen die dunkle Seite an und geben das Passwort
+  ein. Einmalig ein Passwort festlegen (*Passwort vorschlagen* hilft) und *Dunkle Seite einrichten*.
+  Danach private Fotos hochladen, sortieren, betiteln und einen Begrüßungstext schreiben. Die Fotos
+  werden auf dem iPhone verschlüsselt, ohne Passwort sind die Dateien wertlos. Zum späteren Bearbeiten
+  einmal pro Sitzung mit dem Passwort entsperren. *Passwort ändern* geht jederzeit, die Fotos bleiben
+  erhalten. Mit dem Schalter *Über den Mond erreichbar* lässt sich der Zugang vorübergehend abschalten.
+  **Das Passwort gut merken:** Ist es weg, lassen sich die privaten Fotos nicht wiederherstellen.
 - **Impressum & Datenschutz**: Name, Anschrift und E-Mail eintragen. Solange dort Platzhalter
   stehen, zeigen die Seiten einen Entwurf-Hinweis.
 

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Die dunkle Seite · philmostchill</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#050506">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-gallery page-dark">
+  <canvas id="sky" class="sky" aria-hidden="true"></canvas>
+  <div class="nebula" aria-hidden="true"></div>
+
+  <header class="g-header">
+    <a class="g-back" href="index.html" data-warp="center"><span class="g-back-dot"></span>Universum</a>
+    <a class="g-wordmark" href="index.html" data-warp="center"><img src="img/logo/p.svg" alt="philmostchill" width="72" height="100"></a>
+  </header>
+
+  <main class="g-main">
+    <section class="g-hero">
+      <p class="g-kicker"><span>Privat</span><span class="g-kicker-sep"></span><span>Die Rückseite des Mondes</span></p>
+      <h1 class="g-title"><span class="g-title-text">Die dunkle Seite</span></h1>
+      <p class="g-desc dark-desc">Nur für Eingeweihte.</p>
+    </section>
+
+    <!-- Passwort, falls jemand direkt hierher kommt -->
+    <form class="dark-login" hidden>
+      <input class="visually-hidden" type="text" name="username" autocomplete="username" value="dunkle-seite" tabindex="-1" aria-hidden="true">
+      <label class="dark-field"><span>Passwort</span>
+        <input class="dark-input" type="password" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required></label>
+      <p class="dark-error" role="alert" hidden></p>
+      <button class="dark-btn" type="submit">Öffnen</button>
+    </form>
+
+    <p class="g-note dark-status" hidden></p>
+    <div class="g-grid"></div>
+
+    <p class="dark-lock-row" hidden><button class="dark-lock" type="button">Dunkle Seite wieder verschließen</button></p>
+  </main>
+
+  <footer class="g-footer">
+    <span>© <span class="g-year"></span> philmostchill</span>
+    <span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span>
+  </footer>
+
+  <dialog class="lightbox" aria-label="Bildansicht">
+    <div class="lb-stage"><img class="lb-img" alt=""></div>
+    <div class="lb-bar">
+      <span class="lb-title"></span>
+      <span class="lb-count"></span>
+    </div>
+    <button class="lb-btn lb-prev" type="button" aria-label="Vorheriges Foto"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="lb-btn lb-next" type="button" aria-label="Nächstes Foto"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="lb-btn lb-close" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </dialog>
+
+  <div class="veil" aria-hidden="true"></div>
+  <script src="js/data.js"></script>
+  <script src="js/sky.js"></script>
+  <script src="js/dunkel-crypto.js"></script>
+  <script src="js/dunkel.js"></script>
+</body>
+</html>

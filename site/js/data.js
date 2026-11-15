@@ -116,5 +116,17 @@ window.PMC = {
     "watermarkText": "© philmostchill",
     "watermarkStyle": "ecke",
     "noDownload": false
+  },
+  "moon": {
+    "pos": {
+      "x": 0.93,
+      "y": 0.13
+    },
+    "posNarrow": {
+      "x": 0.87,
+      "y": 0.37
+    },
+    "size": 84,
+    "sizeNarrow": 60
   }
 };

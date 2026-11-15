@@ -283,8 +283,9 @@
         const bx = e.b.x + ox, by = e.b.y + oy;
         const q = easeOut(p);
         const hb = (e.a.hover + e.b.hover) / 2;
-        ctx.globalAlpha = ((opts.logo ? 0.34 : 0.21) + hb * 0.5) * fade;
-        ctx.lineWidth = (opts.logo ? 1.3 : 1) + hb * 0.6;
+        // Logo-Sternbild: feine Linien, damit es wie ein echtes Sternbild wirkt
+        ctx.globalAlpha = ((opts.logo ? 0.3 : 0.21) + hb * 0.5) * fade;
+        ctx.lineWidth = (opts.logo ? 0.7 : 1) + hb * 0.5;
         ctx.beginPath();
         ctx.moveTo(ax, ay);
         ctx.lineTo(ax + (bx - ax) * q, ay + (by - ay) * q);

@@ -30,7 +30,7 @@
 
   <main>
     <h1 class="visually-hidden">philmostchill – Fotografie</h1>
-    <p class="wordmark" aria-hidden="true"><span>PHILMOSTCHILL</span></p>
+    <p class="wordmark" aria-hidden="true"><span class="wm-name"><span class="wm-by">by</span>PHILMOSTCHILL</span></p>
     <nav class="universe" aria-label="Kategorien"></nav>
   </main>
 
@@ -49,6 +49,21 @@
     </div>
   </dialog>
 
+  <!-- Die dunkle Seite des Mondes: Passwort für die private Galerie -->
+  <dialog class="about dark-dialog" aria-labelledby="dark-title">
+    <form class="about-inner">
+      <button class="about-close" type="button" aria-label="Schließen" data-close>&times;</button>
+      <p class="about-kicker">Die dunkle Seite des Mondes</p>
+      <h2 id="dark-title" class="about-title">Nur für Eingeweihte.</h2>
+      <p class="dark-text">Hier liegen Phils private Bilder. Mit dem Passwort öffnet sich die dunkle Seite.</p>
+      <input class="visually-hidden" type="text" name="username" autocomplete="username" value="dunkle-seite" tabindex="-1" aria-hidden="true">
+      <label class="dark-field"><span>Passwort</span>
+        <input class="dark-input" type="password" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required></label>
+      <p class="dark-error" role="alert" hidden></p>
+      <button class="dark-btn" type="submit">Öffnen</button>
+    </form>
+  </dialog>
+
   <div class="veil" aria-hidden="true"></div>
 
   <script src="js/data.js"></script>
@@ -57,5 +72,7 @@
   <script src="js/sky.js"></script>
   <script src="js/libra.js"></script>
   <script src="js/home.js"></script>
+  <script src="js/dunkel-crypto.js"></script>
+  <script src="js/moon.js"></script>
 </body>
 </html>
