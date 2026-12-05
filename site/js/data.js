@@ -101,7 +101,12 @@ window.PMC = {
     "text": [
       "Immer auf der Suche nach Balance: zwischen Licht und Schatten, Ruhe und Bewegung, Plan und Zufall."
     ],
-    "contact": []
+    "contact": [
+      {
+        "label": "E-Mail",
+        "href": "mailto:philmostchill@icloud.com"
+      }
+    ]
   },
   "legal": {
     "name": "[Vorname Nachname]",
