@@ -44,9 +44,9 @@ window.PMC = {
     },
     {
       "id": "nacht",
-      "name": "Nacht",
-      "color": "#a5b8ff",
-      "description": "Wenn das Licht knapp wird, wird es erst richtig interessant.",
+      "name": "Darkness",
+      "color": "#000000",
+      "description": "Wenn das Licht ausgeht ",
       "coords": "RA 18h 36m · DEK +38°",
       "pos": {
         "x": 0.83,
