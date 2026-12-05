@@ -97,10 +97,9 @@ window.PMC = {
       "x": 0.8,
       "y": 0.855
     },
-    "title": "Hi, ich bin Phil.",
+    "title": "Phil",
     "text": [
-      "Tagsüber ganz normal unterwegs, aber irgendwie immer mit einem Auge auf dem Licht. Fast alles hier ist mit dem Handy entstanden – ohne großes Equipment, dafür mit viel Geduld.",
-      "Waage, also immer auf der Suche nach Balance: zwischen Licht und Schatten, Ruhe und Bewegung, Plan und Zufall."
+      "Immer auf der Suche nach Balance: zwischen Licht und Schatten, Ruhe und Bewegung, Plan und Zufall."
     ],
     "contact": []
   },
