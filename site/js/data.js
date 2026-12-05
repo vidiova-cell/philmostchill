@@ -14,9 +14,9 @@ window.PMC = {
   "categories": [
     {
       "id": "natur",
-      "name": "Natur",
+      "name": "Nature",
       "color": "#8fe8b8",
-      "description": "Wälder, Wasser, Licht. Alles, was ohne uns schon schön war.",
+      "description": "Alles, was ohne uns schon schön war.",
       "coords": "RA 03h 47m · DEK +24°",
       "pos": {
         "x": 0.14,
@@ -127,5 +127,8 @@ window.PMC = {
     },
     "size": 84,
     "sizeNarrow": 60
+  },
+  "dark": {
+    "enabled": true
   }
 };
