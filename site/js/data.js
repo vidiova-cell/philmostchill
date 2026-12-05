@@ -59,9 +59,9 @@ window.PMC = {
     },
     {
       "id": "menschen",
-      "name": "Menschen",
+      "name": "Humans",
       "color": "#ff9fc8",
-      "description": "Gesichter, Gesten, Momente. Meistens ungestellt.",
+      "description": "No Caption needed ",
       "coords": "RA 05h 55m · DEK +07°",
       "pos": {
         "x": 0.62,
