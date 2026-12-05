@@ -109,10 +109,10 @@ window.PMC = {
     ]
   },
   "legal": {
-    "name": "[Vorname Nachname]",
-    "street": "[Straße Hausnummer]",
-    "city": "[PLZ Ort]",
-    "email": "[E-Mail-Adresse]",
+    "name": "Philip Hernandez",
+    "street": "Stiefmütterchenweg",
+    "city": "22607",
+    "email": "philmostchill@icloud.com",
     "phone": ""
   },
   "protection": {
