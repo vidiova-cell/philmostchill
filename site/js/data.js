@@ -111,10 +111,10 @@ window.PMC = {
     "phone": ""
   },
   "protection": {
-    "watermark": false,
+    "watermark": true,
     "watermarkText": "© philmostchill",
-    "watermarkStyle": "ecke",
-    "noDownload": false
+    "watermarkStyle": "diagonal",
+    "noDownload": true
   },
   "moon": {
     "pos": {
