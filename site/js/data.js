@@ -74,9 +74,9 @@ window.PMC = {
     },
     {
       "id": "unterwegs",
-      "name": "Unterwegs",
-      "color": "#ffe08a",
-      "description": "Irgendwo zwischen Abfahrt und Ankommen.",
+      "name": "On the run",
+      "color": "#f4f1ea",
+      "description": "Die Erde steht nie still",
       "coords": "RA 06h 45m · DEK −16°",
       "pos": {
         "x": 0.2,
