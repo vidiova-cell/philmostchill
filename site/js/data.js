@@ -29,9 +29,9 @@ window.PMC = {
     },
     {
       "id": "stadt",
-      "name": "Stadt",
-      "color": "#ffb980",
-      "description": "Beton, Glas und die kleinen Geschichten zwischen den Häusern.",
+      "name": "Architectures",
+      "color": "#9ee7ff",
+      "description": "",
       "coords": "RA 10h 08m · DEK +11°",
       "pos": {
         "x": 0.45,
