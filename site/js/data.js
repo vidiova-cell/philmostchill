@@ -30,7 +30,7 @@ window.PMC = {
     {
       "id": "stadt",
       "name": "Architecture",
-      "color": "#9ee7ff",
+      "color": "#b51a00",
       "description": "",
       "coords": "RA 10h 08m · DEK +11°",
       "pos": {
