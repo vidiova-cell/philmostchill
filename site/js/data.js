@@ -29,7 +29,7 @@ window.PMC = {
     },
     {
       "id": "stadt",
-      "name": "Architectures",
+      "name": "Architecture",
       "color": "#9ee7ff",
       "description": "",
       "coords": "RA 10h 08m · DEK +11°",
