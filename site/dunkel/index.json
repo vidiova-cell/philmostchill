@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "kdf": {
+    "name": "PBKDF2-SHA256",
+    "salt": "GgIfCMtdKAxQW0HpMyHLzA==",
+    "iterations": 600000
+  },
+  "wrappedKey": {
+    "iv": "X9IPY4/wDMuNh8VW",
+    "data": "gdIeThnXks0RpbVvne2HJ0GxSmrJZY6Yq9oBVgJPC2tiKwErvg0o4DRR6hdq9B/W"
+  },
+  "manifest": {
+    "iv": "q4D0paEKO/CAbI6+",
+    "data": "9Hrta3ui+Eu5tFSF18+CbfWjqCknJokP/ABOzoI="
+  }
+}
