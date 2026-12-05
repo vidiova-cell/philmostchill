@@ -15,7 +15,7 @@ window.PMC = {
     {
       "id": "natur",
       "name": "Nature",
-      "color": "#8fe8b8",
+      "color": "#012f7b",
       "description": "Alles, was ohne uns schon schön war.",
       "coords": "RA 03h 47m · DEK +24°",
       "pos": {
