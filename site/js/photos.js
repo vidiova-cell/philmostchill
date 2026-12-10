@@ -160,7 +160,151 @@ window.PMC_PHOTOS = {
       }
     }
   ],
-  "natur": [],
+  "natur": [
+    {
+      "thumb": "img/fotos/natur/foto-mxh8y1wx0-800.jpg",
+      "full": "img/fotos/natur/foto-mxh8y1wx0-2000.jpg",
+      "w": 1500,
+      "h": 2000,
+      "title": "",
+      "upload": true,
+      "wm": {
+        "full": "img/fotos/natur/foto-mxh8y1wx0-wzmxh8y5om-2000.jpg",
+        "thumb": "img/fotos/natur/foto-mxh8y1wx0-wzmxh8y5om-800.jpg",
+        "key": "diagonal|© philmostchill"
+      }
+    },
+    {
+      "thumb": "img/fotos/natur/foto-mxh8y1wx1-800.jpg",
+      "full": "img/fotos/natur/foto-mxh8y1wx1-2000.jpg",
+      "w": 1500,
+      "h": 2000,
+      "title": "",
+      "upload": true,
+      "wm": {
+        "full": "img/fotos/natur/foto-mxh8y1wx1-wzmxh8y8n4-2000.jpg",
+        "thumb": "img/fotos/natur/foto-mxh8y1wx1-wzmxh8y8n4-800.jpg",
+        "key": "diagonal|© philmostchill"
+      }
+    },
+    {
+      "thumb": "img/fotos/natur/foto-mxh8y1wx2-800.jpg",
+      "full": "img/fotos/natur/foto-mxh8y1wx2-2000.jpg",
+      "w": 1500,
+      "h": 2000,
+      "title": "",
+      "upload": true,
+      "wm": {
+        "full": "img/fotos/natur/foto-mxh8y1wx2-wzmxh8ybeq-2000.jpg",
+        "thumb": "img/fotos/natur/foto-mxh8y1wx2-wzmxh8ybeq-800.jpg",
+        "key": "diagonal|© philmostchill"
+      }
+    },
+    {
+      "thumb": "img/fotos/natur/foto-mxh8y1wx3-800.jpg",
+      "full": "img/fotos/natur/foto-mxh8y1wx3-2000.jpg",
+      "w": 2000,
+      "h": 1500,
+      "title": "",
+      "upload": true,
+      "wm": {
+        "full": "img/fotos/natur/foto-mxh8y1wx3-wzmxh8yegd-2000.jpg",
+        "thumb": "img/fotos/natur/foto-mxh8y1wx3-wzmxh8yegd-800.jpg",
+        "key": "diagonal|© philmostchill"
+      }
+    },
+    {
+      "thumb": "img/fotos/natur/foto-mxh8y1wx4-800.jpg",
+      "full": "img/fotos/natur/foto-mxh8y1wx4-2000.jpg",
+      "w": 2000,
+      "h": 1500,
+      "title": "",
+      "upload": true,
+      "wm": {
+        "full": "img/fotos/natur/foto-mxh8y1wx4-wzmxh8yh6l-2000.jpg",
+        "thumb": "img/fotos/natur/foto-mxh8y1wx4-wzmxh8yh6l-800.jpg",
+        "key": "diagonal|© philmostchill"
+      }
+    },
+    {
+      "thumb": "img/fotos/natur/9baab022-b338-414d-ae4d-63c481b23de9-mxh8y1wx5-800.jpg",
+      "full": "img/fotos/natur/9baab022-b338-414d-ae4d-63c481b23de9-mxh8y1wx5-2000.jpg",
+      "w": 1506,
+      "h": 2000,
+      "title": "9baab022 b338 414d ae4d 63c481b23de9",
+      "upload": true,
+      "wm": {
+        "full": "img/fotos/natur/9baab022-b338-414d-ae4d-63c481b23de9-mxh8y1wx5-wzmxh8yhq1-2000.jpg",
+        "thumb": "img/fotos/natur/9baab022-b338-414d-ae4d-63c481b23de9-mxh8y1wx5-wzmxh8yhq1-800.jpg",
+        "key": "diagonal|© philmostchill"
+      }
+    },
+    {
+      "thumb": "img/fotos/natur/foto-mxh8y1wx6-800.jpg",
+      "full": "img/fotos/natur/foto-mxh8y1wx6-2000.jpg",
+      "w": 2000,
+      "h": 1500,
+      "title": "",
+      "upload": true,
+      "wm": {
+        "full": "img/fotos/natur/foto-mxh8y1wx6-wzmxh8ykki-2000.jpg",
+        "thumb": "img/fotos/natur/foto-mxh8y1wx6-wzmxh8ykki-800.jpg",
+        "key": "diagonal|© philmostchill"
+      }
+    },
+    {
+      "thumb": "img/fotos/natur/foto-mxh8y1wx7-800.jpg",
+      "full": "img/fotos/natur/foto-mxh8y1wx7-2000.jpg",
+      "w": 1500,
+      "h": 2000,
+      "title": "",
+      "upload": true,
+      "wm": {
+        "full": "img/fotos/natur/foto-mxh8y1wx7-wzmxh8yo19-2000.jpg",
+        "thumb": "img/fotos/natur/foto-mxh8y1wx7-wzmxh8yo19-800.jpg",
+        "key": "diagonal|© philmostchill"
+      }
+    },
+    {
+      "thumb": "img/fotos/natur/foto-mxh8y1wx8-800.jpg",
+      "full": "img/fotos/natur/foto-mxh8y1wx8-2000.jpg",
+      "w": 1500,
+      "h": 2000,
+      "title": "",
+      "upload": true,
+      "wm": {
+        "full": "img/fotos/natur/foto-mxh8y1wx8-wzmxh8yr8y-2000.jpg",
+        "thumb": "img/fotos/natur/foto-mxh8y1wx8-wzmxh8yr8y-800.jpg",
+        "key": "diagonal|© philmostchill"
+      }
+    },
+    {
+      "thumb": "img/fotos/natur/foto-mxh8y1wx9-800.jpg",
+      "full": "img/fotos/natur/foto-mxh8y1wx9-2000.jpg",
+      "w": 1500,
+      "h": 2000,
+      "title": "",
+      "upload": true,
+      "wm": {
+        "full": "img/fotos/natur/foto-mxh8y1wx9-wzmxh8yu0e-2000.jpg",
+        "thumb": "img/fotos/natur/foto-mxh8y1wx9-wzmxh8yu0e-800.jpg",
+        "key": "diagonal|© philmostchill"
+      }
+    },
+    {
+      "thumb": "img/fotos/natur/foto-mxh8y1wx10-800.jpg",
+      "full": "img/fotos/natur/foto-mxh8y1wx10-2000.jpg",
+      "w": 2000,
+      "h": 1500,
+      "title": "",
+      "upload": true,
+      "wm": {
+        "full": "img/fotos/natur/foto-mxh8y1wx10-wzmxh8ywo3-2000.jpg",
+        "thumb": "img/fotos/natur/foto-mxh8y1wx10-wzmxh8ywo3-800.jpg",
+        "key": "diagonal|© philmostchill"
+      }
+    }
+  ],
   "stadt": [
     {
       "thumb": "img/fotos/stadt/platzhalter-01-800.webp",
