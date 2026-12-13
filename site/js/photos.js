@@ -80,7 +80,242 @@ window.PMC_PHOTOS = {
       }
     }
   ],
-  "nacht": [],
+  "nacht": [
+    {
+      "thumb": "img/fotos/nacht/foto-mxlyrvf40-800.jpg",
+      "full": "img/fotos/nacht/foto-mxlyrvf40-2000.jpg",
+      "w": 924,
+      "h": 2000,
+      "title": "",
+      "upload": true,
+      "wm": {
+        "full": "img/fotos/nacht/foto-mxlyrvf40-wzmxlyrw5d-2000.jpg",
+        "thumb": "img/fotos/nacht/foto-mxlyrvf40-wzmxlyrw5d-800.jpg",
+        "key": "diagonal|© philmostchill"
+      }
+    },
+    {
+      "thumb": "img/fotos/nacht/foto-mxlyrvf41-800.jpg",
+      "full": "img/fotos/nacht/foto-mxlyrvf41-2000.jpg",
+      "w": 1500,
+      "h": 2000,
+      "title": "",
+      "upload": true,
+      "wm": {
+        "full": "img/fotos/nacht/foto-mxlyrvf41-wzmxlyrzd6-2000.jpg",
+        "thumb": "img/fotos/nacht/foto-mxlyrvf41-wzmxlyrzd6-800.jpg",
+        "key": "diagonal|© philmostchill"
+      }
+    },
+    {
+      "thumb": "img/fotos/nacht/foto-mxlyrvf42-800.jpg",
+      "full": "img/fotos/nacht/foto-mxlyrvf42-2000.jpg",
+      "w": 1500,
+      "h": 2000,
+      "title": "",
+      "upload": true,
+      "wm": {
+        "full": "img/fotos/nacht/foto-mxlyrvf42-wzmxlys229-2000.jpg",
+        "thumb": "img/fotos/nacht/foto-mxlyrvf42-wzmxlys229-800.jpg",
+        "key": "diagonal|© philmostchill"
+      }
+    },
+    {
+      "thumb": "img/fotos/nacht/foto-mxlyrvf43-800.jpg",
+      "full": "img/fotos/nacht/foto-mxlyrvf43-2000.jpg",
+      "w": 2000,
+      "h": 1500,
+      "title": "",
+      "upload": true,
+      "wm": {
+        "full": "img/fotos/nacht/foto-mxlyrvf43-wzmxlys2o9-2000.jpg",
+        "thumb": "img/fotos/nacht/foto-mxlyrvf43-wzmxlys2o9-800.jpg",
+        "key": "diagonal|© philmostchill"
+      }
+    },
+    {
+      "thumb": "img/fotos/nacht/foto-mxlyrvf44-800.jpg",
+      "full": "img/fotos/nacht/foto-mxlyrvf44-2000.jpg",
+      "w": 1500,
+      "h": 2000,
+      "title": "",
+      "upload": true,
+      "wm": {
+        "full": "img/fotos/nacht/foto-mxlyrvf44-wzmxlys5ig-2000.jpg",
+        "thumb": "img/fotos/nacht/foto-mxlyrvf44-wzmxlys5ig-800.jpg",
+        "key": "diagonal|© philmostchill"
+      }
+    },
+    {
+      "thumb": "img/fotos/nacht/foto-mxlyrvf45-800.jpg",
+      "full": "img/fotos/nacht/foto-mxlyrvf45-2000.jpg",
+      "w": 1500,
+      "h": 2000,
+      "title": "",
+      "upload": true,
+      "wm": {
+        "full": "img/fotos/nacht/foto-mxlyrvf45-wzmxlys6b2-2000.jpg",
+        "thumb": "img/fotos/nacht/foto-mxlyrvf45-wzmxlys6b2-800.jpg",
+        "key": "diagonal|© philmostchill"
+      }
+    },
+    {
+      "thumb": "img/fotos/nacht/foto-mxlyrvf46-800.jpg",
+      "full": "img/fotos/nacht/foto-mxlyrvf46-2000.jpg",
+      "w": 1500,
+      "h": 2000,
+      "title": "",
+      "upload": true,
+      "wm": {
+        "full": "img/fotos/nacht/foto-mxlyrvf46-wzmxlys73w-2000.jpg",
+        "thumb": "img/fotos/nacht/foto-mxlyrvf46-wzmxlys73w-800.jpg",
+        "key": "diagonal|© philmostchill"
+      }
+    },
+    {
+      "thumb": "img/fotos/nacht/foto-mxlyrvf47-800.jpg",
+      "full": "img/fotos/nacht/foto-mxlyrvf47-2000.jpg",
+      "w": 1500,
+      "h": 2000,
+      "title": "",
+      "upload": true,
+      "wm": {
+        "full": "img/fotos/nacht/foto-mxlyrvf47-wzmxlys7sa-2000.jpg",
+        "thumb": "img/fotos/nacht/foto-mxlyrvf47-wzmxlys7sa-800.jpg",
+        "key": "diagonal|© philmostchill"
+      }
+    },
+    {
+      "thumb": "img/fotos/nacht/foto-mxlyrvf48-800.jpg",
+      "full": "img/fotos/nacht/foto-mxlyrvf48-2000.jpg",
+      "w": 1500,
+      "h": 2000,
+      "title": "",
+      "upload": true,
+      "wm": {
+        "full": "img/fotos/nacht/foto-mxlyrvf48-wzmxlys8gy-2000.jpg",
+        "thumb": "img/fotos/nacht/foto-mxlyrvf48-wzmxlys8gy-800.jpg",
+        "key": "diagonal|© philmostchill"
+      }
+    },
+    {
+      "thumb": "img/fotos/nacht/foto-mxlyrvf49-800.jpg",
+      "full": "img/fotos/nacht/foto-mxlyrvf49-2000.jpg",
+      "w": 1500,
+      "h": 2000,
+      "title": "",
+      "upload": true,
+      "wm": {
+        "full": "img/fotos/nacht/foto-mxlyrvf49-wzmxlys97g-2000.jpg",
+        "thumb": "img/fotos/nacht/foto-mxlyrvf49-wzmxlys97g-800.jpg",
+        "key": "diagonal|© philmostchill"
+      }
+    },
+    {
+      "thumb": "img/fotos/nacht/foto-mxlyrvf410-800.jpg",
+      "full": "img/fotos/nacht/foto-mxlyrvf410-2000.jpg",
+      "w": 1500,
+      "h": 2000,
+      "title": "",
+      "upload": true,
+      "wm": {
+        "full": "img/fotos/nacht/foto-mxlyrvf410-wzmxlys9ww-2000.jpg",
+        "thumb": "img/fotos/nacht/foto-mxlyrvf410-wzmxlys9ww-800.jpg",
+        "key": "diagonal|© philmostchill"
+      }
+    },
+    {
+      "thumb": "img/fotos/nacht/foto-mxlyrvf411-800.jpg",
+      "full": "img/fotos/nacht/foto-mxlyrvf411-2000.jpg",
+      "w": 1500,
+      "h": 2000,
+      "title": "",
+      "upload": true,
+      "wm": {
+        "full": "img/fotos/nacht/foto-mxlyrvf411-wzmxlysac9-2000.jpg",
+        "thumb": "img/fotos/nacht/foto-mxlyrvf411-wzmxlysac9-800.jpg",
+        "key": "diagonal|© philmostchill"
+      }
+    },
+    {
+      "thumb": "img/fotos/nacht/foto-mxlyrvf412-800.jpg",
+      "full": "img/fotos/nacht/foto-mxlyrvf412-2000.jpg",
+      "w": 1500,
+      "h": 2000,
+      "title": "",
+      "upload": true,
+      "wm": {
+        "full": "img/fotos/nacht/foto-mxlyrvf412-wzmxlysb42-2000.jpg",
+        "thumb": "img/fotos/nacht/foto-mxlyrvf412-wzmxlysb42-800.jpg",
+        "key": "diagonal|© philmostchill"
+      }
+    },
+    {
+      "thumb": "img/fotos/nacht/foto-mxlyrvf413-800.jpg",
+      "full": "img/fotos/nacht/foto-mxlyrvf413-2000.jpg",
+      "w": 2000,
+      "h": 1500,
+      "title": "",
+      "upload": true,
+      "wm": {
+        "full": "img/fotos/nacht/foto-mxlyrvf413-wzmxlysbs1-2000.jpg",
+        "thumb": "img/fotos/nacht/foto-mxlyrvf413-wzmxlysbs1-800.jpg",
+        "key": "diagonal|© philmostchill"
+      }
+    },
+    {
+      "thumb": "img/fotos/nacht/foto-mxlyrvf414-800.jpg",
+      "full": "img/fotos/nacht/foto-mxlyrvf414-2000.jpg",
+      "w": 1500,
+      "h": 2000,
+      "title": "",
+      "upload": true,
+      "wm": {
+        "full": "img/fotos/nacht/foto-mxlyrvf414-wzmxlyscfy-2000.jpg",
+        "thumb": "img/fotos/nacht/foto-mxlyrvf414-wzmxlyscfy-800.jpg",
+        "key": "diagonal|© philmostchill"
+      }
+    },
+    {
+      "thumb": "img/fotos/nacht/foto-mxlyrvf415-800.jpg",
+      "full": "img/fotos/nacht/foto-mxlyrvf415-2000.jpg",
+      "w": 1500,
+      "h": 2000,
+      "title": "",
+      "upload": true,
+      "wm": {
+        "full": "img/fotos/nacht/foto-mxlyrvf415-wzmxlysd49-2000.jpg",
+        "thumb": "img/fotos/nacht/foto-mxlyrvf415-wzmxlysd49-800.jpg",
+        "key": "diagonal|© philmostchill"
+      }
+    },
+    {
+      "thumb": "img/fotos/nacht/foto-mxlyrvf416-800.jpg",
+      "full": "img/fotos/nacht/foto-mxlyrvf416-2000.jpg",
+      "w": 1500,
+      "h": 2000,
+      "title": "",
+      "upload": true,
+      "wm": {
+        "full": "img/fotos/nacht/foto-mxlyrvf416-wzmxlysdsx-2000.jpg",
+        "thumb": "img/fotos/nacht/foto-mxlyrvf416-wzmxlysdsx-800.jpg",
+        "key": "diagonal|© philmostchill"
+      }
+    },
+    {
+      "thumb": "img/fotos/nacht/foto-mxlyrvf417-800.jpg",
+      "full": "img/fotos/nacht/foto-mxlyrvf417-2000.jpg",
+      "w": 828,
+      "h": 1792,
+      "title": "",
+      "upload": true,
+      "wm": {
+        "full": "img/fotos/nacht/foto-mxlyrvf417-wzmxlyse32-2000.jpg",
+        "thumb": "img/fotos/nacht/foto-mxlyrvf417-wzmxlyse32-800.jpg",
+        "key": "diagonal|© philmostchill"
+      }
+    }
+  ],
   "natur": [
     {
       "thumb": "img/fotos/natur/foto-mxh9qk860-800.jpg",
